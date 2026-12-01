@@ -399,7 +399,8 @@ function report(){
 
 function render(){
   const view=state.screen==="home"?home():state.screen==="game"?game():state.screen==="finish"?finish():report();
-  app.innerHTML=`<button class="fullscreen-toggle" id="fullscreenToggle" type="button" aria-label="切換全螢幕" title="全螢幕"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><div class="sb-stage">${view}</div>`;
+  const portalLink=state.screen==="home"?`<a class="portal-home-link" href="https://genikid-ai.github.io/zhuyin-game-portal/" aria-label="回到語文闖關遊樂園首頁"><span aria-hidden="true">🎡</span><span>遊樂園首頁</span></a>`:"";
+  app.innerHTML=`${portalLink}<button class="fullscreen-toggle" id="fullscreenToggle" type="button" aria-label="切換全螢幕" title="全螢幕"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><div class="sb-stage">${view}</div>`;
   bind();
   document.querySelector("#fullscreenToggle").onclick=toggleFullscreen;
   updateFullscreenButton();
